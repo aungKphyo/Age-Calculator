@@ -11,8 +11,27 @@
         <h1>Age Calculator</h1>
         <h3>Enter you date of birth</h3>
         <input type="date" name="" id="date"><br>
-        <button>Calculate Age</button>
-        <h2>Your age is <span id="age"></span> years old</h2>
+        <button onclick="calculateAge()">Calculate Age</button>
+        <h2>Your age is <span id="result"></span> years old</h2>
     </div>
+    <script>
+        let brithday = document.getElementById("date");
+        let result = document.getElementById("result");
+
+        function calculateAge(){
+            const birthdayValue = brithday.value;
+            if (birthdayValue === "") {
+                alert("Please enter your birthday");
+            } else {
+                const age = getAge(birthdayValue);
+                result.textContent = age;
+            }
+        }
+
+        function getAge(birthdayValue){
+            let currentDate = new Date();
+            let brithdayDate = new Date(birthdayValue);
+            let age = currentDate.getFullYear()-brithdayDate.getFullYear();        }
+    </script>
 </body>
 </html>
